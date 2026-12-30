@@ -1,0 +1,159 @@
+---
+import type { Course, CourseOption } from '../types/menu';
+
+interface Props {
+  course: Course;
+  index: number;
+  total: number;
+}
+
+const { course, index, total } = Astro.props;
+const slideNumber = index + 2;
+const options: CourseOption[] = course.options ?? [];
+const hasChoice = options.length > 0;
+const views: CourseOption[] = hasChoice
+  ? options
+  : [
+      {
+        label: course.name,
+        name: course.name,
+        description: course.description,
+        allergen: course.allergen ?? '',
+        photo: course.photo,
+        photoAlt: course.photoAlt,
+      },
+    ];
+const promptId = `course-choice-prompt-${course.id}`;
+const panelsId = `course-choice-panels-${course.id}`;
+const slideLabel = `${slideNumber} of ${total}: Course ${course.course}, ${course.role}, `;
+---
+
+<div
+  class="deck-slide grid overflow-hidden rounded-lg border border-line bg-surface md:min-h-[32rem] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+  data-deck-slide
+  data-deck-kind="course"
+  data-deck-name={course.role}
+  data-choice-root={hasChoice ? 'true' : undefined}
+  data-choice-id={hasChoice ? course.id : undefined}
+  data-choice-label={hasChoice ? slideLabel : undefined}
+  role="group"
+  aria-roledescription="slide"
+  aria-label={`${slideLabel}${course.name}`}
+  tabindex="-1"
+  hidden
+>
+  <div class="relative aspect-[3/2] overflow-hidden bg-[#1f1c17] md:aspect-auto md:min-h-[32rem]">
+    {
+      views.map((view, viewIndex) => (
+        <img
+          class:list={[
+            'dish-photo absolute inset-0 h-full w-full object-cover',
+            { 'course-choice-photo': hasChoice },
+          ]}
+          src={view.photo}
+          alt={hasChoice && viewIndex > 0 ? '' : view.photoAlt}
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="async"
+          draggable="false"
+          data-choice-photo={hasChoice ? viewIndex : undefined}
+          data-photo-alt={hasChoice ? view.photoAlt : undefined}
+          data-active={hasChoice ? String(viewIndex === 0) : undefined}
+          aria-hidden={hasChoice && viewIndex > 0 ? 'true' : undefined}
+        />
+      ))
+    }
+  </div>
+
+  <div class="flex min-w-0 flex-col justify-center p-6 sm:p-9 md:p-10 lg:p-12">
+    <div class="flex items-center gap-3">
+      <span class="shrink-0 font-display text-xl italic leading-none text-brass" aria-hidden="true">
+        {course.course}
+      </span>
+      <span class="h-px flex-1 bg-brass/40" aria-hidden="true"></span>
+      <span class="shrink-0 text-xs leading-none text-muted">{course.role}</span>
+    </div>
+
+    {
+      hasChoice && (
+        <div class="mt-6">
+          <p
+            id={promptId}
+            class="text-balance font-display text-lg italic leading-snug text-muted sm:text-xl"
+          >
+            {course.choicePrompt}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2.5" role="group" aria-labelledby={promptId}>
+            {options.map((option, optionIndex) => (
+              <button
+                type="button"
+                class="course-choice-toggle"
+                data-choice-option={optionIndex}
+                aria-pressed={optionIndex === 0 ? 'true' : 'false'}
+                aria-controls={panelsId}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div
+      id={hasChoice ? panelsId : undefined}
+      class:list={['course-choice-panels', hasChoice ? 'mt-7' : 'mt-6']}
+      data-choice-panels={hasChoice ? 'true' : undefined}
+    >
+      {
+        views.map((view, viewIndex) => (
+          <div
+            class="course-choice-panel"
+            data-choice-panel={hasChoice ? viewIndex : undefined}
+            data-active={hasChoice ? String(viewIndex === 0) : undefined}
+            aria-hidden={hasChoice && viewIndex > 0 ? 'true' : undefined}
+          >
+            <h2
+              class="text-balance font-display text-[clamp(2.25rem,4.2vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.012em] text-ivory"
+              data-choice-name="true"
+            >
+              {view.name}
+            </h2>
+
+            <p
+              class="mt-4 max-w-[32ch] text-base font-light leading-relaxed text-muted sm:text-lg"
+              data-choice-description="true"
+            >
+              {view.description}
+            </p>
+
+            {
+              view.allergen && (
+                <p class="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-muted">
+                  <span class="text-brass">Allergen</span>
+                  <span class="text-line-strong" aria-hidden="true">/</span>
+                  <span data-choice-allergen="true">{view.allergen}</span>
+                </p>
+              )
+            }
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      course.finishNote && (
+        <p class="mt-8 max-w-[30ch] border-t border-line pt-5 font-display text-lg italic leading-snug text-ivory sm:text-xl">
+          {course.finishNote}
+        </p>
+      )
+    }
+
+    {
+      hasChoice && (
+        <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-choice-status></p>
+      )
+    }
+  </div>
+</div>

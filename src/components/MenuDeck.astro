@@ -1,0 +1,87 @@
+---
+import type { Closing, Course, Opening } from '../types/menu';
+import OpeningCard from './OpeningCard.astro';
+import CourseCard from './CourseCard.astro';
+import ClosingCard from './ClosingCard.astro';
+import DeckOverview from './DeckOverview.astro';
+
+interface Props {
+  opening: Opening;
+  courses: Course[];
+  closing: Closing;
+}
+
+const { opening, courses, closing } = Astro.props;
+const total = courses.length + 2;
+const totalLabel = String(total).padStart(2, '0');
+---
+
+<div class="deck-shell" data-deck>
+  <div
+    class="deck-stage"
+    id="deck-slides"
+    data-deck-stage
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Birthday dinner menu cards"
+  >
+    <OpeningCard opening={opening} total={total} />
+    {courses.map((course, index) => <CourseCard course={course} index={index} total={total} />)}
+    <ClosingCard closing={closing} total={total} />
+  </div>
+
+  <div class="mt-5 sm:mt-6">
+    <div class="mb-2.5 flex items-center justify-between gap-4 leading-none">
+      <span class="font-display text-sm italic text-brass" data-deck-label>Opening</span>
+      <span class="text-xs tabular-nums text-muted" aria-hidden="true" data-deck-counter>
+        <span data-deck-current>01</span> / {totalLabel}
+      </span>
+    </div>
+
+    <div
+      class="deck-progress"
+      role="progressbar"
+      aria-label="Menu card progress"
+      aria-valuemin="1"
+      aria-valuemax={total}
+      aria-valuenow="1"
+      aria-valuetext={`Card 1 of ${total}: Opening`}
+      data-deck-progress
+    >
+      <span class="deck-progress-thumb" style={`width: ${100 / total}%`} data-deck-thumb></span>
+    </div>
+
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:flex sm:items-center sm:justify-between">
+      <button
+        type="button"
+        class="deck-control inline-flex min-h-11 items-center justify-center rounded-lg border border-line-strong px-5 text-sm font-normal text-ivory transition-colors duration-300 hover:border-brass hover:text-brass active:bg-ivory/5"
+        data-deck-prev
+        aria-disabled="true"
+        aria-controls="deck-slides"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        class="deck-control inline-flex min-h-11 items-center justify-center rounded-lg border border-line-strong px-5 text-sm font-normal text-ivory transition-colors duration-300 hover:border-brass hover:text-brass active:bg-ivory/5"
+        data-deck-next
+        aria-disabled="false"
+        aria-controls="deck-slides"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-deck-status></p>
+
+  <DeckOverview opening={opening} courses={courses} closing={closing} />
+</div>
+
+<script>
+  import { initCourseChoices } from '../scripts/course-choice';
+  import { initDeck } from '../scripts/deck';
+
+  initCourseChoices();
+  initDeck();
+</script>

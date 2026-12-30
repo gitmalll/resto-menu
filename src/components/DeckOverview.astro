@@ -1,0 +1,66 @@
+---
+import type { Closing, Course, Opening } from '../types/menu';
+
+interface Props {
+  opening: Opening;
+  courses: Course[];
+  closing: Closing;
+}
+
+const { opening, courses, closing } = Astro.props;
+
+const pad = (value: number) => String(value).padStart(2, '0');
+const entries = [
+  { label: 'Opening', text: opening.title, courseId: undefined },
+  ...courses.map((course) => ({
+    label: `Course ${course.course} / ${course.role}`,
+    text: course.name,
+    courseId: course.id,
+  })),
+  { label: closing.eyebrow, text: closing.title, courseId: undefined },
+];
+---
+
+<dialog class="deck-dialog" data-deck-overview aria-labelledby="overview-title">
+  <div class="p-5 sm:p-8">
+    <div class="flex items-start justify-between gap-4 sm:gap-6">
+      <div>
+        <p class="font-display text-lg italic leading-none text-brass">View all</p>
+        <h2
+          id="overview-title"
+          class="mt-3 text-balance font-display text-2xl font-medium leading-[1.02] tracking-[-0.01em] text-ivory sm:text-4xl"
+        >
+          The evening at a glance
+        </h2>
+      </div>
+      <button
+        type="button"
+        data-deck-close
+        class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-line-strong px-4 text-sm font-normal text-ivory transition-colors duration-300 hover:border-brass hover:text-brass active:bg-ivory/5"
+      >
+        Close
+      </button>
+    </div>
+
+    <ol class="mt-6 divide-y divide-line border-y border-line">
+      {
+        entries.map((entry, index) => (
+          <li class="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 py-4">
+            <span class="font-display text-lg italic leading-none text-brass" aria-hidden="true">
+              {pad(index + 1)}
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs leading-relaxed text-muted">{entry.label}</p>
+              <p
+                class="mt-1 font-display text-xl font-medium leading-snug text-ivory sm:text-2xl"
+                data-overview-course={entry.courseId}
+              >
+                {entry.text}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</dialog>

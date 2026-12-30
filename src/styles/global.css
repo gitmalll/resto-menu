@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f0e0c;
+  --color-surface: #171512;
+  --color-ivory: #f0e9dc;
+  --color-muted: #b9ae9c;
+  --color-brass: #c9a45c;
+  --color-line: rgba(240, 233, 220, 0.14);
+  --color-line-strong: rgba(240, 233, 220, 0.3);
+
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes deck-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    background-color: rgba(15, 14, 12, 0);
+  }
+  to {
+    background-color: rgba(15, 14, 12, 0.82);
+  }
+}
+
+.site-header {
+  animation: header-in 700ms var(--ease-calm) both;
+}
+
+.enter-rule {
+  transform-origin: center;
+  animation: rule-in 900ms 160ms var(--ease-calm) both;
+}
+
+.deck-shell {
+  animation: deck-in 700ms 120ms var(--ease-calm) both;
+}
+
+.deck-stage {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.deck-stage.is-transitioning {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.deck-stage.is-dragging,
+.deck-stage.is-dragging * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.deck-slide--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+}
+
+.deck-progress {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: rgba(240, 233, 220, 0.18);
+}
+
+.deck-progress-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  border-radius: 999px;
+  background-color: var(--color-brass);
+  transition: transform 420ms var(--ease-calm);
+}
+
+.course-choice-toggle {
+  position: relative;
+  display: inline-flex;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.15rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  transition:
+    color 300ms var(--ease-calm),
+    border-color 300ms var(--ease-calm),
+    background-color 300ms var(--ease-calm);
+}
+
+.course-choice-toggle:hover {
+  border-color: var(--color-brass);
+  color: var(--color-ivory);
+}
+
+.course-choice-toggle[aria-pressed="true"] {
+  border-color: var(--color-brass);
+  background-color: rgba(201, 164, 92, 0.1);
+  color: var(--color-brass);
+}
+
+.course-choice-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  width: 1.1rem;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 320ms var(--ease-calm);
+}
+
+.course-choice-toggle[aria-pressed="true"]::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.course-choice-panels {
+  display: grid;
+}
+
+.course-choice-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.course-choice-panel[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 300ms 90ms var(--ease-calm),
+    transform 360ms 90ms var(--ease-calm),
+    visibility 0s linear 0s;
+}
+
+.course-choice-panel[data-active="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 180ms ease-in,
+    transform 240ms ease-in,
+    visibility 0s linear 180ms;
+}
+
+.course-choice-photo {
+  transition: opacity 320ms var(--ease-calm);
+}
+
+.course-choice-photo[data-active="false"] {
+  opacity: 0;
+}
+
+.deck-control[aria-disabled="true"],
+.deck-control[aria-disabled="true"]:hover,
+.deck-control[aria-disabled="true"]:active {
+  border-color: var(--color-line);
+  color: var(--color-muted);
+  background-color: transparent;
+  opacity: 0.45;
+}
+
+.deck-dialog {
+  width: min(92vw, 42rem);
+  max-height: min(86dvh, 44rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-ivory);
+}
+
+.deck-dialog[open] {
+  animation: dialog-in 320ms var(--ease-calm) both;
+}
+
+.deck-dialog::backdrop {
+  background-color: rgba(15, 14, 12, 0.82);
+}
+
+.deck-dialog[open]::backdrop {
+  animation: backdrop-in 320ms var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .site-header,
+  .enter-rule,
+  .deck-shell {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .deck-dialog[open],
+  .deck-dialog[open]::backdrop {
+    animation: none !important;
+  }
+}

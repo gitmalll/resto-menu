@@ -1,0 +1,46 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/jost/latin-300.css';
+import '@fontsource/jost/latin-400.css';
+import '@fontsource/jost/latin-500.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  skipTarget?: string;
+}
+
+const {
+  title = "Nia's day | Birthday Dinner",
+  description = 'A private at-home birthday dinner in three courses: appetizer, main course, and dessert.',
+  skipTarget = '#menu',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f0e0c" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="bg-ink text-ivory antialiased">
+    <a
+      class="fixed left-3 top-3 z-[100] inline-flex min-h-11 -translate-y-[200%] items-center rounded-lg bg-ivory px-4 text-sm font-normal text-ink no-underline focus:translate-y-0"
+      href={skipTarget}
+    >
+      Lewati ke daftar menu
+    </a>
+    <slot />
+  </body>
+</html>

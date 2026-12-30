@@ -1,0 +1,64 @@
+{
+  "opening": {
+    "eyebrow": "Private birthday dinner",
+    "title": "Nia's Day.",
+    "subtitle": "An intimate birthday dinner at home, cooked slowly and served one course at a time."
+  },
+  "courses": [
+    {
+      "id": "onion-ring",
+      "course": "I",
+      "role": "Appetizer",
+      "name": "Onion rings",
+      "description": "Golden Onion rings, creamy mayo, flaky sea salt.",
+      "allergen": "Contains Onion.",
+      "photo": "/images/onion-rings.jpg",
+      "photoAlt": "Dish photo placeholder for Onion rings"
+    },
+    {
+      "id": "main-course-choice",
+      "course": "II",
+      "role": "Main Course",
+      "name": "Creamy Truffle Pasta",
+      "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
+      "allergen": "Contains gluten and dairy.",
+      "photo": "/images/pasta.jpg",
+      "photoAlt": "Dish photo placeholder for Creamy Truffle Pasta",
+      "choicePrompt": "Would you prefer creamy or savory?",
+      "options": [
+        {
+          "label": "Creamy",
+          "name": "Creamy Truffle Pasta",
+          "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
+          "allergen": "Contains cement.",
+          "photo": "/images/pasta.jpg",
+          "photoAlt": "Dish photo placeholder for Creamy Truffle Pasta"
+        },
+        {
+          "label": "Savory",
+          "name": "Pan-Seared Ribeye",
+          "description": "Herb-basted beef, roasted garlic jus, charred shallots.",
+          "allergen": "Contains bricks.",
+          "photo": "/images/steak.png",
+          "photoAlt": "Dish photo placeholder for Pan-Seared Ribeye"
+        }
+      ]
+    },
+    {
+      "id": "vanilla-panna-cotta",
+      "course": "III",
+      "role": "Dessert",
+      "name": "Vanilla Time!",
+      "description": "Vanilla Ice cream, berry sauce, mint for the topping.",
+      "allergen": "Contains pork.",
+      "finishNote": "A small glass for the birthday wish.",
+      "photo": "/images/icecream.jpg",
+      "photoAlt": "Dish photo placeholder for Vanilla Panna Cotta"
+    }
+  ],
+  "closing": {
+    "eyebrow": "Beverage pairing",
+    "title": "A glass for the table.",
+    "note": "Choose a house pour or a zero-proof serve to accompany the three courses. Both are optional."
+  }
+}

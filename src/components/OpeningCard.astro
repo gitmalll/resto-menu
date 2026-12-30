@@ -1,0 +1,37 @@
+---
+import type { Opening } from '../types/menu';
+
+interface Props {
+  opening: Opening;
+  total: number;
+}
+
+const { opening, total } = Astro.props;
+const titleParts = opening.title.split(', ');
+const titleLead = titleParts.length > 1 ? `${titleParts[0]},` : opening.title;
+const titleTail = titleParts.length > 1 ? titleParts.slice(1).join(', ') : '';
+---
+
+<div
+  class="deck-slide flex min-h-[25rem] flex-col items-center justify-center overflow-hidden rounded-lg border border-line bg-surface px-5 py-14 text-center sm:px-12 sm:py-16 md:min-h-[32rem]"
+  data-deck-slide
+  data-deck-kind="opening"
+  data-deck-name="Opening"
+  role="group"
+  aria-roledescription="slide"
+  aria-label={`1 of ${total}: Opening`}
+  tabindex="-1"
+>
+  <div class="enter-rule mb-7 h-px w-12 bg-brass" aria-hidden="true"></div>
+  <p class="font-display text-lg italic leading-none text-brass sm:text-xl">{opening.eyebrow}</p>
+  <h2
+    id="deck-title"
+    class="mt-5 max-w-[15ch] text-balance font-display text-[clamp(2.5rem,7.5vw,5.5rem)] font-medium leading-[0.96] tracking-[-0.015em] text-ivory"
+  >
+    {titleLead}{' '}
+    {titleTail && <span class="block italic">{titleTail}</span>}
+  </h2>
+  <p class="mx-auto mt-6 max-w-[40ch] text-base font-light leading-relaxed text-muted sm:text-lg">
+    {opening.subtitle}
+  </p>
+</div>

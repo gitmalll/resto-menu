@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import MenuDeck from '../components/MenuDeck.astro';
+import Footer from '../components/Footer.astro';
+import menuJson from '../data/menu.json';
+import type { MenuData } from '../types/menu';
+
+const data = menuJson as MenuData;
+---
+
+<BaseLayout
+  title="Three Courses, One Celebration | Birthday Dinner"
+  description="A private at-home birthday dinner in three courses: appetizer, main course, and dessert."
+  skipTarget="#menu"
+>
+  <Header />
+
+  <main id="top">
+    <h1 class="sr-only">Birthday Dinner menu</h1>
+    <section
+      id="menu"
+      class="mx-auto max-w-5xl scroll-mt-24 px-4 py-7 sm:px-8 sm:py-10 md:py-14"
+      aria-label="Birthday dinner menu"
+    >
+      <MenuDeck opening={data.opening} courses={data.courses} closing={data.closing} />
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
