@@ -13,7 +13,7 @@
       "description": "Golden Onion rings, creamy mayo, flaky sea salt.",
       "allergen": "Contains Onion.",
       "photo": "/images/onion-rings.jpg",
-      "photoAlt": "Dish photo placeholder for Onion rings"
+      "photoAlt": "Golden fried onion rings stacked on a ceramic plate with two small bowls of red dipping sauce."
     },
     {
       "id": "main-course-choice",
@@ -23,24 +23,24 @@
       "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
       "allergen": "Contains gluten and dairy.",
       "photo": "/images/pasta.jpg",
-      "photoAlt": "Dish photo placeholder for Creamy Truffle Pasta",
+      "photoAlt": "Creamy pasta on a white plate, topped with grated cheese and cracked black pepper, with cheese strands lifting upward.",
       "choicePrompt": "Would you prefer creamy or savory?",
       "options": [
         {
           "label": "Creamy",
           "name": "Creamy Truffle Pasta",
           "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
-          "allergen": "Contains cement.",
+          "allergen": "Contains gluten and dairy.",
           "photo": "/images/pasta.jpg",
-          "photoAlt": "Dish photo placeholder for Creamy Truffle Pasta"
+          "photoAlt": "Creamy pasta on a white plate, topped with grated cheese and cracked black pepper, with cheese strands lifting upward."
         },
         {
           "label": "Savory",
           "name": "Pan-Seared Ribeye",
           "description": "Herb-basted beef, roasted garlic jus, charred shallots.",
-          "allergen": "Contains bricks.",
+          "allergen": "Contains dairy.",
           "photo": "/images/steak.png",
-          "photoAlt": "Dish photo placeholder for Pan-Seared Ribeye"
+          "photoAlt": "Sliced medium-rare steak topped with flaky salt and rosemary on a wooden board, with asparagus in the background."
         }
       ]
     },
@@ -53,7 +53,7 @@
       "allergen": "Contains pork.",
       "finishNote": "A small glass for the birthday wish.",
       "photo": "/images/icecream.jpg",
-      "photoAlt": "Dish photo placeholder for Vanilla Panna Cotta"
+      "photoAlt": "A scoop of vanilla ice cream in a glass coupe with berry sauce, whipped cream, fresh berries, and edible flowers."
     }
   ],
   "closing": {
