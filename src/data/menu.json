@@ -1,64 +1,66 @@
 {
   "opening": {
     "eyebrow": "Private birthday dinner",
-    "title": "Nia's Day.",
-    "subtitle": "An intimate birthday dinner at home, cooked slowly and served one course at a time."
+    "title": "Maison Nocturne",
+    "subtitle": "Private Tasting · Table 01"
   },
   "courses": [
     {
-      "id": "onion-ring",
+      "id": "golden-trio",
       "course": "I",
-      "role": "Appetizer",
-      "name": "Onion rings",
-      "description": "Golden Onion rings, creamy mayo, flaky sea salt.",
-      "allergen": "Contains Onion.",
+      "role": "Appetizer & Sides",
+      "name": "Golden Trio",
+      "description": "Crispy onion rings, seasoned shoestring fries, and pan-seared cocktail sausages with house dip.",
+      "allergen": "Contains onion, gluten, dairy, egg, and pork.",
       "photo": "/images/onion-rings.jpg",
-      "photoAlt": "Golden fried onion rings stacked on a ceramic plate with two small bowls of red dipping sauce."
+      "photoAlt": "Crispy golden onion rings stacked on a ceramic plate with two small bowls of red dipping sauce."
     },
     {
       "id": "main-course-choice",
       "course": "II",
       "role": "Main Course",
-      "name": "Creamy Truffle Pasta",
-      "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
-      "allergen": "Contains gluten and dairy.",
-      "photo": "/images/pasta.jpg",
-      "photoAlt": "Creamy pasta on a white plate, topped with grated cheese and cracked black pepper, with cheese strands lifting upward.",
-      "choicePrompt": "Would you prefer creamy or savory?",
+      "name": "Black Pepper Beef",
+      "description": "Tender seared beef strips in an aromatic crushed black pepper glaze.",
+      "allergen": "Contains soy and gluten.",
+      "photo": "/images/sapi.jpg",
+      "photoAlt": "Sliced steak topped with flaky salt and rosemary on a wooden board, with asparagus in the background.",
+      "choicePrompt": "Would you prefer savory or comfort?",
       "options": [
         {
-          "label": "Creamy",
-          "name": "Creamy Truffle Pasta",
-          "description": "Al dente tagliatelle, roasted garlic cream, aged parmesan, black pepper.",
-          "allergen": "Contains gluten and dairy.",
-          "photo": "/images/pasta.jpg",
-          "photoAlt": "Creamy pasta on a white plate, topped with grated cheese and cracked black pepper, with cheese strands lifting upward."
+          "label": "Savory",
+          "name": "Black Pepper Beef",
+          "description": "Tender seared beef strips in an aromatic crushed black pepper glaze.",
+          "allergen": "Contains soy and gluten.",
+          "photo": "/images/sapi.jpg",
+          "photoAlt": "Sliced steak topped with flaky salt and rosemary on a wooden board, with asparagus in the background."
         },
         {
-          "label": "Savory",
-          "name": "Pan-Seared Ribeye",
-          "description": "Herb-basted beef, roasted garlic jus, charred shallots.",
-          "allergen": "Contains dairy.",
-          "photo": "/images/steak.png",
-          "photoAlt": "Sliced medium-rare steak topped with flaky salt and rosemary on a wooden board, with asparagus in the background."
+          "label": "Comfort",
+          "name": "House Fried Rice",
+          "description": "Wok-tossed aromatic fried rice, savory seasoning, served warm.",
+          "allergen": "Contains egg, soy, and gluten.",
+          "photo": "/images/nasi.png",
+          "photoAlt": "Illustration placeholder for House Fried Rice, labeled Dish photo not yet available."
         }
       ]
     },
     {
-      "id": "vanilla-panna-cotta",
+      "id": "celebration-cake",
       "course": "III",
       "role": "Dessert",
-      "name": "Vanilla Time!",
-      "description": "Vanilla Ice cream, berry sauce, mint for the topping.",
-      "allergen": "Contains pork.",
-      "finishNote": "A small glass for the birthday wish.",
-      "photo": "/images/icecream.jpg",
-      "photoAlt": "A scoop of vanilla ice cream in a glass coupe with berry sauce, whipped cream, fresh berries, and edible flowers."
+      "name": "Celebration Cake",
+      "description": "Birthday cake served as the evening's sweet finale.",
+      "allergen": "Contains gluten, dairy, and egg.",
+      "finishNote": "A candle for the birthday wish.",
+      "photo": "/images/placeholder-dish.svg",
+      "photoAlt": "Illustration placeholder for Celebration Cake, labeled Dish photo not yet available."
     }
   ],
   "closing": {
-    "eyebrow": "Beverage pairing",
+    "eyebrow": "House Pours & Pairings",
     "title": "A glass for the table.",
-    "note": "Choose a house pour or a zero-proof serve to accompany the three courses. Both are optional."
+    "note": "Velvet Red mocktail, chilled sweet iced tea, and still mineral water to accompany the three courses.",
+    "photo": "/images/velvet-red.jpg",
+    "photoAlt": "Velvet Red mocktail in a crystal glass with blackberries and an orange slice on a dark marble table with warm lights behind."
   }
 }

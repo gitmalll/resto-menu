@@ -10,7 +10,10 @@ const { closing, total } = Astro.props;
 ---
 
 <div
-  class="deck-slide flex min-h-[25rem] flex-col justify-center overflow-hidden rounded-lg border border-line bg-surface px-6 py-14 sm:px-12 sm:py-16 md:min-h-[32rem] md:px-16"
+  class:list={[
+    'deck-slide grid overflow-hidden rounded-lg border border-line bg-surface md:min-h-[32rem]',
+    closing.photo && 'md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]',
+  ]}
   data-deck-slide
   data-deck-kind="closing"
   data-deck-name="Closing"
@@ -20,33 +23,52 @@ const { closing, total } = Astro.props;
   tabindex="-1"
   hidden
 >
-  <div class="max-w-2xl">
-    <div class="enter-rule mb-7 h-px w-12 bg-brass" aria-hidden="true"></div>
-    <p class="font-display text-lg italic leading-none text-brass sm:text-xl">{closing.eyebrow}</p>
-    <h2
-      class="mt-4 text-balance font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.012em] text-ivory"
-    >
-      {closing.title}
-    </h2>
-    <p class="mt-5 max-w-[46ch] text-base font-light leading-relaxed text-muted sm:text-lg">
-      {closing.note}
-    </p>
+  {
+    closing.photo && (
+      <div class="relative aspect-[3/2] overflow-hidden bg-[#1f1c17] md:aspect-auto md:min-h-[32rem]">
+        <img
+          class="dish-photo absolute inset-0 h-full w-full object-cover"
+          src={closing.photo}
+          alt={closing.photoAlt ?? ''}
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+    )
+  }
 
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <button
-        type="button"
-        data-deck-reset
-        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-brass/70 px-5 text-sm font-normal text-ivory transition-colors duration-300 hover:border-brass hover:text-brass active:bg-ivory/5 sm:w-auto"
+  <div class="flex min-w-0 flex-col justify-center p-6 sm:p-9 md:p-10 lg:p-12">
+    <div class="max-w-2xl">
+      <div class="enter-rule mb-7 h-px w-12 bg-brass" aria-hidden="true"></div>
+      <p class="font-display text-lg italic leading-none text-brass sm:text-xl">{closing.eyebrow}</p>
+      <h2
+        class="mt-4 text-balance font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.012em] text-ivory"
       >
-        Back to start
-      </button>
-      <button
-        type="button"
-        data-deck-all
-        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-line-strong px-5 text-sm font-normal text-muted transition-colors duration-300 hover:border-brass hover:text-ivory active:bg-ivory/5 sm:w-auto"
-      >
-        View all
-      </button>
+        {closing.title}
+      </h2>
+      <p class="mt-5 max-w-[46ch] text-base font-light leading-relaxed text-muted sm:text-lg">
+        {closing.note}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          data-deck-reset
+          class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-brass/70 px-5 text-sm font-normal text-ivory transition-colors duration-300 hover:border-brass hover:text-brass active:bg-ivory/5 sm:w-auto"
+        >
+          Back to start
+        </button>
+        <button
+          type="button"
+          data-deck-all
+          class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-line-strong px-5 text-sm font-normal text-muted transition-colors duration-300 hover:border-brass hover:text-ivory active:bg-ivory/5 sm:w-auto"
+        >
+          View all
+        </button>
+      </div>
     </div>
   </div>
 </div>

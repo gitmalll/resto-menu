@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import MenuDeck from '../components/MenuDeck.astro';
+import Photobooth from '../components/Photobooth.astro';
 import Footer from '../components/Footer.astro';
 import menuJson from '../data/menu.json';
 import type { MenuData } from '../types/menu';
@@ -10,22 +11,23 @@ const data = menuJson as MenuData;
 ---
 
 <BaseLayout
-  title="Three Courses, One Celebration | Birthday Dinner"
-  description="A private at-home birthday dinner in three courses: appetizer, main course, and dessert."
+  title="Maison Nocturne | Private Tasting · Table 01"
+  description="A private at-home birthday dinner in three courses: appetizer and sides, main course, and dessert."
   skipTarget="#menu"
 >
   <Header />
 
   <main id="top">
-    <h1 class="sr-only">Birthday Dinner menu</h1>
+    <h1 class="sr-only">Maison Nocturne tasting menu</h1>
     <section
       id="menu"
       class="mx-auto max-w-5xl scroll-mt-24 px-4 py-7 sm:px-8 sm:py-10 md:py-14"
-      aria-label="Birthday dinner menu"
+      aria-label="Maison Nocturne tasting menu"
     >
       <MenuDeck opening={data.opening} courses={data.courses} closing={data.closing} />
     </section>
   </main>
 
+  <Photobooth />
   <Footer />
 </BaseLayout>

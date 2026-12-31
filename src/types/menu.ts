@@ -31,6 +31,8 @@ export interface Closing {
   eyebrow: string;
   title: string;
   note: string;
+  photo?: string;
+  photoAlt?: string;
 }
 
 export interface MenuData {

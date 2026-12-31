@@ -1,0 +1,141 @@
+<dialog
+  class="deck-dialog photobooth-dialog"
+  data-photobooth
+  aria-labelledby="photobooth-title"
+>
+  <div class="photobooth-body">
+    <div class="photobooth-head">
+      <div>
+        <p class="font-display text-lg italic leading-none text-brass">Photobooth</p>
+        <h2
+          id="photobooth-title"
+          class="mt-3 font-display text-2xl font-medium leading-[1.02] tracking-[-0.01em] text-ivory sm:text-3xl"
+        >
+          A keepsake from the evening
+        </h2>
+      </div>
+      <button type="button" class="photobooth-button shrink-0" data-photobooth-close>Close</button>
+    </div>
+
+    <div class="photobooth-grid">
+      <div class="photobooth-stage">
+        <div class="photobooth-video-wrap" data-photobooth-video-wrap>
+          <video
+            class="photobooth-video"
+            data-photobooth-video
+            playsinline
+            muted
+            autoplay
+            aria-label="Camera preview"
+          ></video>
+          <span class="photobooth-countdown" data-photobooth-countdown aria-hidden="true" hidden></span>
+          <p class="photobooth-video-note" data-photobooth-video-note>
+            Camera preview appears here.
+          </p>
+        </div>
+
+        <p class="photobooth-notice" data-photobooth-notice hidden>
+          Camera access is unavailable. Use Upload on each photo slot below.
+        </p>
+
+        <div class="photobooth-actions">
+          <button
+            type="button"
+            class="photobooth-button photobooth-button--primary"
+            data-photobooth-start
+          >
+            Start photos
+          </button>
+          <button type="button" class="photobooth-button" data-photobooth-camera>
+            Enable camera
+          </button>
+          <button type="button" class="photobooth-button" data-photobooth-reset>Reset</button>
+          <button type="button" class="photobooth-button" data-photobooth-download disabled>
+            Download PNG
+          </button>
+        </div>
+
+        <div class="photobooth-slots-wrap">
+          <p class="photobooth-legend">Photo slots</p>
+          <ol class="photobooth-slots" data-photobooth-slots></ol>
+        </div>
+      </div>
+
+      <div class="photobooth-side">
+        <fieldset class="photobooth-fieldset">
+          <legend class="photobooth-legend">Layout</legend>
+          <div class="photobooth-options" role="group" aria-label="Photo layout">
+            <button
+              type="button"
+              class="photobooth-option"
+              data-photobooth-layout="1"
+              aria-pressed="true"
+            >
+              1 photo
+            </button>
+            <button type="button" class="photobooth-option" data-photobooth-layout="2" aria-pressed="false">
+              2 photos
+            </button>
+            <button type="button" class="photobooth-option" data-photobooth-layout="3" aria-pressed="false">
+              3 photos
+            </button>
+            <button type="button" class="photobooth-option" data-photobooth-layout="4" aria-pressed="false">
+              4 photos
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="photobooth-fieldset">
+          <legend class="photobooth-legend">Frame</legend>
+          <div class="photobooth-options" role="group" aria-label="Photo frame">
+            <button
+              type="button"
+              class="photobooth-option"
+              data-photobooth-frame="noir"
+              aria-pressed="true"
+            >
+              Noir Gold
+            </button>
+            <button
+              type="button"
+              class="photobooth-option"
+              data-photobooth-frame="ivory"
+              aria-pressed="false"
+            >
+              Ivory Editorial
+            </button>
+            <button
+              type="button"
+              class="photobooth-option"
+              data-photobooth-frame="film"
+              aria-pressed="false"
+            >
+              Film Minimal
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="photobooth-preview">
+          <p class="photobooth-legend">Preview</p>
+          <div class="photobooth-canvas-wrap">
+            <canvas
+              class="photobooth-canvas"
+              data-photobooth-canvas
+              width="1080"
+              height="1350"
+              aria-label="Photobooth layout preview"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-photobooth-status></p>
+  </div>
+</dialog>
+
+<script>
+  import { initPhotobooth } from '../scripts/photobooth';
+
+  initPhotobooth();
+</script>
