@@ -40,7 +40,7 @@
           "description": "Wok-tossed aromatic fried rice, savory seasoning, served warm.",
           "allergen": "Contains egg, soy, and gluten.",
           "photo": "/images/nasi.png",
-          "photoAlt": "Illustration placeholder for House Fried Rice, labeled Dish photo not yet available."
+          "photoAlt": "nasgor"
         }
       ]
     },
@@ -52,8 +52,8 @@
       "description": "Birthday cake served as the evening's sweet finale.",
       "allergen": "Contains gluten, dairy, and egg.",
       "finishNote": "A candle for the birthday wish.",
-      "photo": "/images/placeholder-dish.svg",
-      "photoAlt": "Illustration placeholder for Celebration Cake, labeled Dish photo not yet available."
+      "photo": "/images/cake.png",
+      "photoAlt": "kue"
     }
   ],
   "closing": {

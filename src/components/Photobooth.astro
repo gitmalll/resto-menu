@@ -68,9 +68,15 @@
             <button
               type="button"
               class="photobooth-option"
-              data-photobooth-layout="1"
+              data-photobooth-layout="4"
               aria-pressed="true"
             >
+              2x2 grid
+            </button>
+            <button type="button" class="photobooth-option" data-photobooth-layout="5" aria-pressed="false">
+              4 photo strip
+            </button>
+            <button type="button" class="photobooth-option" data-photobooth-layout="1" aria-pressed="false">
               1 photo
             </button>
             <button type="button" class="photobooth-option" data-photobooth-layout="2" aria-pressed="false">
@@ -78,9 +84,6 @@
             </button>
             <button type="button" class="photobooth-option" data-photobooth-layout="3" aria-pressed="false">
               3 photos
-            </button>
-            <button type="button" class="photobooth-option" data-photobooth-layout="4" aria-pressed="false">
-              4 photos
             </button>
           </div>
         </fieldset>
@@ -115,6 +118,49 @@
           </div>
         </fieldset>
 
+        <fieldset class="photobooth-fieldset">
+          <legend class="photobooth-legend">Caption</legend>
+          <div class="photobooth-fields">
+            <label class="photobooth-field">
+              <span class="photobooth-field-label">Title</span>
+              <input
+                class="photobooth-input"
+                type="text"
+                value="Maison Nocturne"
+                maxlength="48"
+                autocomplete="off"
+                data-photobooth-title
+              />
+            </label>
+            <label class="photobooth-field">
+              <span class="photobooth-field-label">Subtitle</span>
+              <input
+                class="photobooth-input"
+                type="text"
+                value="& Celebration"
+                maxlength="48"
+                autocomplete="off"
+                data-photobooth-subtitle
+              />
+            </label>
+            <label class="photobooth-field">
+              <span class="photobooth-field-label">
+                Metadata line
+                <span class="photobooth-field-hint">optional</span>
+              </span>
+              <input
+                class="photobooth-input"
+                type="text"
+                value=""
+                placeholder="TABLE 01 · 31.12.2026 · PRIVATE TASTING"
+                maxlength="72"
+                autocomplete="off"
+                data-photobooth-footer-line
+              />
+            </label>
+          </div>
+        </fieldset>
+
         <div class="photobooth-preview">
           <p class="photobooth-legend">Preview</p>
           <div class="photobooth-canvas-wrap">
@@ -122,10 +168,13 @@
               class="photobooth-canvas"
               data-photobooth-canvas
               width="1080"
-              height="1350"
+              height="1420"
               aria-label="Photobooth layout preview"
             ></canvas>
           </div>
+          <p class="photobooth-preview-note" data-photobooth-preview-note>
+            Sample framing shown until every photo slot has a capture or upload.
+          </p>
         </div>
       </div>
     </div>

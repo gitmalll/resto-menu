@@ -28,10 +28,12 @@ Preserve these when editing:
 
 ```text
 public/images/
+  cake.png              # used by Course III (Celebration Cake)
   icecream.jpg          # currently unused
+  nasi.png              # used by House Fried Rice
   onion-rings.jpg       # used by Course I (Golden Trio)
   pasta.jpg             # currently unused
-  placeholder-dish.svg  # used by House Fried Rice and Celebration Cake
+  placeholder-dish.svg  # fallback placeholder
   steak.png             # used by Course II (Black Pepper Beef)
   velvet-red.jpg        # used by Closing (House Pours & Pairings)
 src/
@@ -69,8 +71,8 @@ Current menu:
 1. Course I — Appetizer & Sides: **Golden Trio** (onion rings, shoestring fries, cocktail sausages, house dip). Photo: `/images/onion-rings.jpg`.
 2. Course II — Main Course: choice prompt `Would you prefer savory or comfort?`
    - Savory: **Black Pepper Beef** (`/images/steak.png`)
-   - Comfort: **House Fried Rice** (`/images/placeholder-dish.svg`)
-3. Course III — Dessert: **Celebration Cake** (`/images/placeholder-dish.svg`).
+   - Comfort: **House Fried Rice** (`/images/nasi.png`)
+3. Course III — Dessert: **Celebration Cake** (`/images/cake.png`).
 4. Closing — House Pours & Pairings: Velvet Red mocktail, chilled sweet iced tea, still mineral water.
 
 Deck card count is computed as `courses.length + 2`; adding/removing courses updates progress and the "View all" list automatically. Update hard-coded copy (meta title/description, README claims) manually if course count changes.
@@ -97,17 +99,21 @@ Client-side only; no backend upload. Implemented in `src/components/Photobooth.a
 
 - Trigger: `[data-photobooth-open]` in `Header.astro`.
 - Modal: native `<dialog data-photobooth>` labeled by `#photobooth-title`.
-- Layouts (`[data-photobooth-layout]`): 1 photo single, 2 photos vertical stack, 3 photos vertical strip, 4 photos 2x2 grid.
-- Frames (`[data-photobooth-frame]`):
-  - `noir` — "Noir Gold": `#0f0e0c` background, `#c9a45c` border, `#f0e9dc` text.
-  - `ivory` — "Ivory Editorial": `#f0e9dc` background, `#0f0e0c` text.
-  - `film` — "Film Minimal": dark matte `#141210`, date, and `Maison Nocturne · Birthday Dinner`.
+- Layouts (`[data-photobooth-layout]`): `4` 2x2 grid (default), `5` 4-photo vertical strip, `1` single, `2` vertical stack, `3` vertical strip.
+- Canvas dimensions: grid `1080x1420`, strip4 `900x2800`, single `1080x1500`, stack `1080x1900`, strip3 `900x2400`; shared `CELL_GAP = 24`, `CELL_RADIUS = 6`.
+- Footer band uses 23-25% of canvas height: left-aligned serif title + italic subtitle + compact metadata line, with reserved right ornament space.
+- Empty preview slots show local sample framing from `public/images/`; exports still require all slots captured or uploaded.
+- Frames (`[data-photobooth-frame]`): rendered with editorial caption area, botanical/line ornaments, and generous bottom spacing.
+  - `noir` — "Noir Gold": `#0f0e0c` background, `#c9a45c` photo borders/accents, `#f0e9dc` text, layered rose-and-leaf corner/right-edge ornaments.
+  - `ivory` — "Ivory Editorial": `#f2ede2` background, `#0f0e0c` text, subtle botanical accent.
+  - `film` — "Film Minimal": dark matte `#141210`, subtle line marks and per-cell frame numbers.
+- Caption inputs: `[data-photobooth-title]` (default/fallback `Maison Nocturne`), `[data-photobooth-subtitle]` (default `& Celebration`), and optional `[data-photobooth-footer-line]` (prefilled with `TABLE 01 · DD.MM.YYYY · PRIVATE TASTING`; omitted from export when cleared). Changing any redraws the preview; exports use current values.
 - Flow:
   - Opening asks for `getUserMedia` (video only) and shows mirrored live preview.
   - Capture sequence runs a 3-second countdown per slot, grabs a frame to an offscreen canvas, and stores a JPEG data URL.
   - Each slot has Retake/Capture and a per-slot `Upload` file input fallback (also shown when camera permission is denied).
   - Reset clears all slot captures.
-  - Download PNG composites layout + frame on an HTML5 canvas and triggers a one-click PNG download named `maison-nocturne-photobooth-{layout}-{frame}.png`.
+  - Download PNG composites layout + frame on an HTML5 canvas and triggers a one-click PNG download named `maison-nocturne-photobooth-{layoutSlug}-{frame}.png`.
   - Camera tracks are stopped on dialog close and `pagehide`.
 - Accessibility: native dialog focus handling, live status region, labeled 44px controls, CSS transitions disabled under reduced motion (countdown remains functional).
 - Canvas fonts use `"Cormorant Garamond"` / `"Jost"` already loaded by the page.

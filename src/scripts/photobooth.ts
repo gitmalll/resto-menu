@@ -1,4 +1,4 @@
-type LayoutKey = 1 | 2 | 3 | 4;
+type LayoutKey = 1 | 2 | 3 | 4 | 5;
 type FrameKey = 'noir' | 'ivory' | 'film';
 
 interface Rect {
@@ -8,16 +8,81 @@ interface Rect {
   h: number;
 }
 
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface Cubic {
+  p0: Point;
+  p1: Point;
+  p2: Point;
+  p3: Point;
+}
+
+interface Caption {
+  title: string;
+  subtitle: string;
+  footerLine: string;
+}
+
 interface FrameConfig {
   background: string;
   border: string;
   borderWidth: number;
   text: string;
+  subtitleText: string;
+  metaText: string;
   mutedText: string;
+  accent: string;
+  ornament: string;
+  ornamentWidth: number;
+  ornamentStyle: 'botanical' | 'line';
+  cellBorder: string;
+  cellBorderWidth: number;
   pad: number;
-  footer: number;
+  footerRatio: number;
   radius: number;
+  borderInset: number;
 }
+
+interface Geometry {
+  dims: { width: number; height: number };
+  cfg: FrameConfig;
+  footerHeight: number;
+  footerTop: number;
+  area: Rect;
+  cells: Rect[];
+}
+
+const SERIF_FONT = '"Cormorant Garamond", Georgia, serif';
+const SANS_FONT = '"Jost", sans-serif';
+const CELL_GAP = 24;
+const CELL_RADIUS = 6;
+const SAMPLE_PHOTOS = [
+  '/images/onion-rings.jpg',
+  '/images/steak.png',
+  '/images/pasta.jpg',
+  '/images/velvet-red.jpg',
+];
+
+const LAYOUT_SLOTS: Record<LayoutKey, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 };
+
+const LAYOUT_LABELS: Record<LayoutKey, string> = {
+  1: '1 photo',
+  2: '2 photos',
+  3: '3 photos',
+  4: '2x2 grid',
+  5: '4 photo strip',
+};
+
+const LAYOUT_SLUGS: Record<LayoutKey, string> = {
+  1: 'single',
+  2: 'duo',
+  3: 'trio',
+  4: 'grid',
+  5: 'strip',
+};
 
 const FRAME_LABELS: Record<FrameKey, string> = {
   noir: 'Noir Gold',
@@ -29,44 +94,84 @@ const FRAMES: Record<FrameKey, FrameConfig> = {
   noir: {
     background: '#0f0e0c',
     border: '#c9a45c',
-    borderWidth: 4,
+    borderWidth: 2,
     text: '#f0e9dc',
-    mutedText: 'rgba(240, 233, 220, 0.64)',
-    pad: 52,
-    footer: 120,
-    radius: 22,
+    subtitleText: '#c9a45c',
+    metaText: 'rgba(240, 233, 220, 0.82)',
+    mutedText: 'rgba(240, 233, 220, 0.7)',
+    accent: '#c9a45c',
+    ornament: 'rgba(201, 164, 92, 0.84)',
+    ornamentWidth: 1.8,
+    ornamentStyle: 'botanical',
+    cellBorder: '#c9a45c',
+    cellBorderWidth: 2,
+    pad: 100,
+    footerRatio: 0.25,
+    radius: 18,
+    borderInset: 20,
   },
   ivory: {
-    background: '#f0e9dc',
-    border: '#0f0e0c',
-    borderWidth: 2,
+    background: '#f2ede2',
+    border: 'rgba(15, 14, 12, 0.28)',
+    borderWidth: 1,
     text: '#0f0e0c',
-    mutedText: 'rgba(15, 14, 12, 0.62)',
-    pad: 52,
-    footer: 120,
-    radius: 18,
+    subtitleText: '#0f0e0c',
+    metaText: '#554c3d',
+    mutedText: '#5f5648',
+    accent: '#9a8458',
+    ornament: 'rgba(154, 132, 88, 0.64)',
+    ornamentWidth: 1.5,
+    ornamentStyle: 'botanical',
+    cellBorder: 'rgba(15, 14, 12, 0.38)',
+    cellBorderWidth: 1.5,
+    pad: 92,
+    footerRatio: 0.245,
+    radius: 10,
+    borderInset: 20,
   },
   film: {
     background: '#141210',
-    border: '#141210',
-    borderWidth: 0,
+    border: 'rgba(240, 233, 220, 0.16)',
+    borderWidth: 1,
     text: '#f0e9dc',
-    mutedText: 'rgba(240, 233, 220, 0.62)',
-    pad: 56,
-    footer: 140,
-    radius: 8,
+    subtitleText: 'rgba(240, 233, 220, 0.74)',
+    metaText: 'rgba(240, 233, 220, 0.68)',
+    mutedText: 'rgba(240, 233, 220, 0.56)',
+    accent: 'rgba(201, 164, 92, 0.72)',
+    ornament: 'rgba(240, 233, 220, 0.26)',
+    ornamentWidth: 1.3,
+    ornamentStyle: 'line',
+    cellBorder: 'rgba(240, 233, 220, 0.18)',
+    cellBorderWidth: 1.2,
+    pad: 72,
+    footerRatio: 0.23,
+    radius: 3,
+    borderInset: 14,
   },
 };
 
 const DIMENSIONS: Record<LayoutKey, { width: number; height: number }> = {
-  1: { width: 1080, height: 1350 },
-  2: { width: 1080, height: 1620 },
-  3: { width: 1080, height: 1980 },
-  4: { width: 1080, height: 1280 },
+  1: { width: 1080, height: 1500 },
+  2: { width: 1080, height: 1900 },
+  3: { width: 900, height: 2400 },
+  4: { width: 1080, height: 1420 },
+  5: { width: 900, height: 2800 },
 };
 
 function parseLayout(value: string | undefined): LayoutKey {
-  return value === '2' ? 2 : value === '3' ? 3 : value === '4' ? 4 : 1;
+  if (value === '1') {
+    return 1;
+  }
+  if (value === '2') {
+    return 2;
+  }
+  if (value === '3') {
+    return 3;
+  }
+  if (value === '5') {
+    return 5;
+  }
+  return 4;
 }
 
 function parseFrame(value: string | undefined): FrameKey {
@@ -74,17 +179,11 @@ function parseFrame(value: string | undefined): FrameKey {
 }
 
 function getDateLabel() {
-  try {
-    return new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-      .format(new Date())
-      .toUpperCase();
-  } catch {
-    return 'MAISON NOCTURNE';
-  }
+  const date = new Date();
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = String(date.getFullYear());
+  return `${day}.${month}.${year}`;
 }
 
 function roundRectPath(
@@ -105,36 +204,520 @@ function roundRectPath(
   ctx.closePath();
 }
 
-function getCells(layout: LayoutKey, area: Rect): Rect[] {
-  const gap = 18;
+function getDefaultFooterLine() {
+  return `TABLE 01 · ${getDateLabel()} · PRIVATE TASTING`;
+}
 
+function getCells(layout: LayoutKey, area: Rect): Rect[] {
   if (layout === 1) {
     return [area];
   }
 
-  if (layout === 2 || layout === 3) {
-    const rows = layout;
-    const cellH = (area.h - gap * (rows - 1)) / rows;
+  if (layout === 2 || layout === 3 || layout === 5) {
+    const rows = LAYOUT_SLOTS[layout];
+    const cellH = (area.h - CELL_GAP * (rows - 1)) / rows;
     return Array.from({ length: rows }, (_, index) => ({
       x: area.x,
-      y: area.y + index * (cellH + gap),
+      y: area.y + index * (cellH + CELL_GAP),
       w: area.w,
       h: cellH,
     }));
   }
 
-  const cellW = (area.w - gap) / 2;
-  const cellH = (area.h - gap) / 2;
+  const cellW = (area.w - CELL_GAP) / 2;
+  const cellH = (area.h - CELL_GAP) / 2;
   return Array.from({ length: 4 }, (_, index) => {
     const col = index % 2;
     const row = Math.floor(index / 2);
     return {
-      x: area.x + col * (cellW + gap),
-      y: area.y + row * (cellH + gap),
+      x: area.x + col * (cellW + CELL_GAP),
+      y: area.y + row * (cellH + CELL_GAP),
       w: cellW,
       h: cellH,
     };
   });
+}
+
+function createGeometry(layout: LayoutKey, frame: FrameKey): Geometry {
+  const dims = DIMENSIONS[layout];
+  const cfg = FRAMES[frame];
+  const footerHeight = Math.round(dims.height * cfg.footerRatio);
+  const footerTop = dims.height - footerHeight;
+  const area: Rect = {
+    x: cfg.pad,
+    y: cfg.pad,
+    w: dims.width - cfg.pad * 2,
+    h: footerTop - cfg.pad,
+  };
+
+  return {
+    dims,
+    cfg,
+    footerHeight,
+    footerTop,
+    area,
+    cells: getCells(layout, area),
+  };
+}
+
+function measureTrackedText(ctx: CanvasRenderingContext2D, text: string, tracking: number) {
+  if (!text) {
+    return 0;
+  }
+
+  let width = 0;
+
+  for (const char of text) {
+    width += ctx.measureText(char).width + tracking;
+  }
+
+  return Math.max(0, width - tracking);
+}
+
+function drawTrackedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  tracking: number,
+  align: CanvasTextAlign
+) {
+  const width = measureTrackedText(ctx, text, tracking);
+  let cursor = align === 'center' ? x - width / 2 : align === 'right' ? x - width : x;
+  const previousAlign = ctx.textAlign;
+
+  ctx.textAlign = 'left';
+
+  for (const char of text) {
+    ctx.fillText(char, cursor, y);
+    cursor += ctx.measureText(char).width + tracking;
+  }
+
+  ctx.textAlign = previousAlign;
+  return width;
+}
+
+function fitFontSize(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  weight: number,
+  startSize: number,
+  minSize: number,
+  family: string,
+  trackingRatio: number,
+  style = 'normal'
+) {
+  let size = startSize;
+
+  while (size > minSize) {
+    ctx.font = `${style} ${weight} ${size}px ${family}`;
+
+    if (measureTrackedText(ctx, text, size * trackingRatio) <= maxWidth) {
+      break;
+    }
+
+    size = Math.max(minSize, size - 2);
+  }
+
+  ctx.font = `${style} ${weight} ${size}px ${family}`;
+  return size;
+}
+
+function traceLeafPath(ctx: CanvasRenderingContext2D, length: number, width: number) {
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(length * 0.28, -width, length * 0.72, -width * 0.9, length, 0);
+  ctx.bezierCurveTo(length * 0.72, width * 0.9, length * 0.28, width, 0, 0);
+  ctx.closePath();
+}
+
+function drawLeaf(
+  ctx: CanvasRenderingContext2D,
+  length: number,
+  width: number,
+  angle: number,
+  color: string,
+  lineWidth: number,
+  fillColor?: string
+) {
+  ctx.save();
+  ctx.rotate(angle);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  traceLeafPath(ctx, length, width);
+  if (fillColor) {
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(length * 0.1, 0);
+  ctx.quadraticCurveTo(length * 0.48, -width * 0.12, length * 0.86, 0);
+  ctx.lineWidth = lineWidth * 0.7;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function tracePetal(ctx: CanvasRenderingContext2D, length: number, width: number) {
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-width, -length * 0.3, -width * 0.86, -length * 0.78, 0, -length);
+  ctx.bezierCurveTo(width * 0.86, -length * 0.78, width, -length * 0.3, 0, 0);
+  ctx.closePath();
+}
+
+function drawRose(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  rotation: number,
+  color: string,
+  lineWidth: number,
+  background: string
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rotation);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const layers = [
+    { count: 5, offset: 0, len: radius, width: radius * 0.58, lw: lineWidth },
+    { count: 5, offset: Math.PI / 5, len: radius * 0.74, width: radius * 0.44, lw: lineWidth * 0.95 },
+    { count: 4, offset: Math.PI / 4, len: radius * 0.48, width: radius * 0.29, lw: lineWidth * 0.9 },
+  ];
+
+  layers.forEach((layer, layerIndex) => {
+    for (let index = 0; index < layer.count; index += 1) {
+      ctx.save();
+      ctx.rotate(layer.offset + (index * Math.PI * 2) / layer.count);
+      tracePetal(ctx, layer.len, layer.width);
+      ctx.fillStyle = background;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = layer.lw;
+      ctx.stroke();
+
+      if (layerIndex < 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, -layer.len * 0.3);
+        ctx.quadraticCurveTo(layer.width * 0.28, -layer.len * 0.55, 0, -layer.len * 0.8);
+        ctx.lineWidth = layer.lw * 0.62;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  });
+
+  ctx.beginPath();
+  const steps = 64;
+  for (let index = 0; index <= steps; index += 1) {
+    const t = index / steps;
+    const angle = -0.8 + t * Math.PI * 2 * 2.2;
+    const r = radius * (0.06 + 0.22 * t);
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+    if (index === 0) {
+      ctx.moveTo(x, y);
+    } else {
+      ctx.lineTo(x, y);
+    }
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth * 0.88;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, Math.max(1.2, radius * 0.035), 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function cubicPoint(curve: Cubic, t: number): Point {
+  const u = 1 - t;
+  return {
+    x:
+      u * u * u * curve.p0.x +
+      3 * u * u * t * curve.p1.x +
+      3 * u * t * t * curve.p2.x +
+      t * t * t * curve.p3.x,
+    y:
+      u * u * u * curve.p0.y +
+      3 * u * u * t * curve.p1.y +
+      3 * u * t * t * curve.p2.y +
+      t * t * t * curve.p3.y,
+  };
+}
+
+function cubicTangentAngle(curve: Cubic, t: number) {
+  const u = 1 - t;
+  const dx =
+    3 * u * u * (curve.p1.x - curve.p0.x) +
+    6 * u * t * (curve.p2.x - curve.p1.x) +
+    3 * t * t * (curve.p3.x - curve.p2.x);
+  const dy =
+    3 * u * u * (curve.p1.y - curve.p0.y) +
+    6 * u * t * (curve.p2.y - curve.p1.y) +
+    3 * t * t * (curve.p3.y - curve.p2.y);
+  return Math.atan2(dy, dx);
+}
+
+function strokeCubic(
+  ctx: CanvasRenderingContext2D,
+  curve: Cubic,
+  color: string,
+  lineWidth: number
+) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(curve.p0.x, curve.p0.y);
+  ctx.bezierCurveTo(curve.p1.x, curve.p1.y, curve.p2.x, curve.p2.y, curve.p3.x, curve.p3.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+interface LeafPlacement {
+  t: number;
+  side: 1 | -1;
+  length: number;
+  width: number;
+}
+
+function drawLeavesOnCurve(
+  ctx: CanvasRenderingContext2D,
+  curve: Cubic,
+  placements: LeafPlacement[],
+  color: string,
+  lineWidth: number,
+  background: string
+) {
+  placements.forEach((placement) => {
+    const point = cubicPoint(curve, placement.t);
+    const tangent = cubicTangentAngle(curve, placement.t);
+    ctx.save();
+    ctx.translate(point.x, point.y);
+    drawLeaf(
+      ctx,
+      placement.length,
+      placement.width,
+      tangent + placement.side * 0.95,
+      color,
+      lineWidth,
+      background
+    );
+    ctx.restore();
+  });
+}
+
+function drawTerminalLeaf(
+  ctx: CanvasRenderingContext2D,
+  curve: Cubic,
+  length: number,
+  width: number,
+  color: string,
+  lineWidth: number,
+  background: string
+) {
+  ctx.save();
+  ctx.translate(curve.p3.x, curve.p3.y);
+  drawLeaf(ctx, length, width, cubicTangentAngle(curve, 1), color, lineWidth, background);
+  ctx.restore();
+}
+
+function drawBotanicalOrnaments(ctx: CanvasRenderingContext2D, geo: Geometry) {
+  const { dims, cfg, footerTop, footerHeight } = geo;
+  const width = dims.width;
+  const height = dims.height;
+  const m = cfg.pad;
+  const color = cfg.ornament;
+  const lw = cfg.ornamentWidth;
+  const bg = cfg.background;
+  const leafW = m * 0.105;
+
+  const topBranch: Cubic = {
+    p0: { x: m * 0.78, y: m * 0.7 },
+    p1: { x: m * 1.5, y: m * 0.48 },
+    p2: { x: m * 2.3, y: m * 0.68 },
+    p3: { x: m * 3.2, y: m * 0.54 },
+  };
+  const leftBranch: Cubic = {
+    p0: { x: m * 0.68, y: m * 0.78 },
+    p1: { x: m * 0.34, y: m * 1.5 },
+    p2: { x: m * 0.72, y: m * 2.3 },
+    p3: { x: m * 0.48, y: m * 3.15 },
+  };
+
+  [topBranch, leftBranch].forEach((branch) => strokeCubic(ctx, branch, color, lw));
+
+  drawLeavesOnCurve(
+    ctx,
+    topBranch,
+    [
+      { t: 0.22, side: 1, length: m * 0.35, width: leafW },
+      { t: 0.42, side: -1, length: m * 0.39, width: leafW },
+      { t: 0.62, side: 1, length: m * 0.34, width: leafW },
+      { t: 0.8, side: -1, length: m * 0.36, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+  drawTerminalLeaf(ctx, topBranch, m * 0.38, leafW, color, lw, bg);
+
+  drawLeavesOnCurve(
+    ctx,
+    leftBranch,
+    [
+      { t: 0.22, side: -1, length: m * 0.34, width: leafW },
+      { t: 0.42, side: 1, length: m * 0.38, width: leafW },
+      { t: 0.62, side: -1, length: m * 0.34, width: leafW },
+      { t: 0.82, side: 1, length: m * 0.36, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+  drawTerminalLeaf(ctx, leftBranch, m * 0.37, leafW, color, lw, bg);
+
+  drawRose(ctx, m * 0.61, m * 0.61, m * 0.37, -0.35, color, lw, bg);
+
+  const rightX = width - m * 0.62;
+  const leafLength = m * 0.38;
+  const lowerVine: Cubic = {
+    p0: { x: rightX, y: height - m * 1.02 },
+    p1: { x: width - m * 0.32, y: height - m * 1.55 },
+    p2: { x: width - m * 0.86, y: footerTop + Math.min(m * 1.6, footerHeight * 0.35) },
+    p3: { x: width - m * 0.58, y: footerTop - m * 0.02 },
+  };
+  const upperVine: Cubic = {
+    p0: { x: width - m * 0.58, y: footerTop + m * 0.02 },
+    p1: { x: width - m * 0.86, y: footerTop - m * 1.1 },
+    p2: { x: width - m * 0.44, y: footerTop - m * 2.2 },
+    p3: { x: width - m * 0.66, y: footerTop - Math.min(m * 3.6, geo.area.h * 0.38) },
+  };
+  const bloomLeft: Cubic = {
+    p0: { x: width - m * 0.9, y: height - m * 0.88 },
+    p1: { x: width - m * 1.36, y: height - m * 1.18 },
+    p2: { x: width - m * 1.82, y: height - m * 1.18 },
+    p3: { x: width - m * 2.28, y: height - m * 1.46 },
+  };
+  const bloomUp: Cubic = {
+    p0: { x: width - m * 0.86, y: height - m * 1.0 },
+    p1: { x: width - m * 1.1, y: height - m * 1.5 },
+    p2: { x: width - m * 0.96, y: height - m * 2.05 },
+    p3: { x: width - m * 1.24, y: height - m * 2.5 },
+  };
+
+  [lowerVine, upperVine, bloomLeft, bloomUp].forEach((branch) =>
+    strokeCubic(ctx, branch, color, lw)
+  );
+
+  drawLeavesOnCurve(
+    ctx,
+    lowerVine,
+    [
+      { t: 0.18, side: -1, length: leafLength, width: leafW },
+      { t: 0.34, side: 1, length: leafLength * 0.92, width: leafW },
+      { t: 0.5, side: -1, length: leafLength, width: leafW },
+      { t: 0.66, side: 1, length: leafLength * 0.9, width: leafW },
+      { t: 0.82, side: -1, length: leafLength * 0.95, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+
+  drawLeavesOnCurve(
+    ctx,
+    upperVine,
+    [
+      { t: 0.28, side: 1, length: leafLength * 0.9, width: leafW },
+      { t: 0.52, side: -1, length: leafLength * 0.95, width: leafW },
+      { t: 0.76, side: 1, length: leafLength * 0.88, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+  drawRose(ctx, upperVine.p3.x, upperVine.p3.y, m * 0.14, 0.8, color, lw * 0.9, bg);
+
+  drawLeavesOnCurve(
+    ctx,
+    bloomLeft,
+    [
+      { t: 0.42, side: -1, length: m * 0.4, width: leafW },
+      { t: 0.72, side: 1, length: m * 0.36, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+  drawTerminalLeaf(ctx, bloomLeft, m * 0.4, leafW, color, lw, bg);
+
+  drawLeavesOnCurve(
+    ctx,
+    bloomUp,
+    [
+      { t: 0.38, side: 1, length: m * 0.36, width: leafW },
+      { t: 0.7, side: -1, length: m * 0.34, width: leafW },
+    ],
+    color,
+    lw,
+    bg
+  );
+  drawTerminalLeaf(ctx, bloomUp, m * 0.36, leafW, color, lw, bg);
+
+  drawRose(
+    ctx,
+    width - m * 0.62,
+    height - m * 0.62,
+    m * 0.42,
+    -0.65,
+    color,
+    lw,
+    bg
+  );
+}
+
+function drawLineOrnaments(ctx: CanvasRenderingContext2D, geo: Geometry) {
+  const { dims, cfg } = geo;
+  const inset = cfg.borderInset + 18;
+  const size = 26;
+  const color = cfg.ornament;
+  const lw = cfg.ornamentWidth;
+
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+
+  const corners: Array<[number, number, number, number]> = [
+    [inset, inset, 1, 1],
+    [dims.width - inset, inset, -1, 1],
+    [inset, dims.height - inset, 1, -1],
+    [dims.width - inset, dims.height - inset, -1, -1],
+  ];
+
+  corners.forEach(([x, y, sx, sy]) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y + sy * size);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + sx * size, y);
+    ctx.stroke();
+  });
+
+  ctx.restore();
 }
 
 function drawCover(
@@ -175,83 +758,163 @@ function drawEmptyCell(
   cfg: FrameConfig
 ) {
   ctx.save();
-  roundRectPath(ctx, rect.x, rect.y, rect.w, rect.h, 14);
+  roundRectPath(ctx, rect.x, rect.y, rect.w, rect.h, CELL_RADIUS);
   ctx.clip();
-  ctx.fillStyle =
-    frame === 'ivory' ? 'rgba(15, 14, 12, 0.06)' : 'rgba(240, 233, 220, 0.06)';
+
+  const gradient = ctx.createLinearGradient(
+    rect.x,
+    rect.y,
+    rect.x + rect.w,
+    rect.y + rect.h
+  );
+  if (frame === 'ivory') {
+    gradient.addColorStop(0, 'rgba(15, 14, 12, 0.09)');
+    gradient.addColorStop(0.55, 'rgba(154, 132, 88, 0.12)');
+    gradient.addColorStop(1, 'rgba(15, 14, 12, 0.05)');
+  } else {
+    gradient.addColorStop(0, 'rgba(201, 164, 92, 0.16)');
+    gradient.addColorStop(0.55, 'rgba(240, 233, 220, 0.06)');
+    gradient.addColorStop(1, 'rgba(201, 164, 92, 0.04)');
+  }
+  ctx.fillStyle = gradient;
   ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
   ctx.restore();
 
   ctx.save();
-  ctx.strokeStyle =
-    frame === 'ivory' ? 'rgba(15, 14, 12, 0.24)' : 'rgba(240, 233, 220, 0.2)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([10, 10]);
-  roundRectPath(ctx, rect.x, rect.y, rect.w, rect.h, 14);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
   ctx.fillStyle = cfg.mutedText;
-  ctx.font = '400 24px "Jost", sans-serif';
-  ctx.textAlign = 'center';
+  ctx.font = `500 ${frame === 'film' ? 14 : 16}px ${SANS_FONT}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText(`Photo ${index + 1}`, rect.x + rect.w / 2, rect.y + rect.h / 2);
+  drawTrackedText(
+    ctx,
+    `PHOTO ${String(index + 1).padStart(2, '0')}`,
+    rect.x + rect.w / 2,
+    rect.y + rect.h / 2,
+    2.2,
+    'center'
+  );
+  ctx.restore();
+}
+
+function drawCellBorder(ctx: CanvasRenderingContext2D, rect: Rect, cfg: FrameConfig) {
+  const inset = cfg.cellBorderWidth / 2;
+  ctx.save();
+  roundRectPath(
+    ctx,
+    rect.x + inset,
+    rect.y + inset,
+    rect.w - cfg.cellBorderWidth,
+    rect.h - cfg.cellBorderWidth,
+    CELL_RADIUS
+  );
+  ctx.strokeStyle = cfg.cellBorder;
+  ctx.lineWidth = cfg.cellBorderWidth;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawFilmFrameNumber(
+  ctx: CanvasRenderingContext2D,
+  rect: Rect,
+  index: number,
+  cfg: FrameConfig
+) {
+  const label = String(index + 1).padStart(2, '0');
+  const x = rect.x + 12;
+  const y = rect.y + 12;
+  const w = 40;
+  const h = 24;
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 14, 12, 0.58)';
+  roundRectPath(ctx, x, y, w, h, 4);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(240, 233, 220, 0.18)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.font = `500 13px ${SANS_FONT}`;
+  ctx.fillStyle = cfg.text;
+  ctx.textBaseline = 'middle';
+  drawTrackedText(ctx, label, x + w / 2, y + h / 2 + 0.5, 1.6, 'center');
   ctx.restore();
 }
 
 function drawFooter(
   ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
+  geo: Geometry,
   frame: FrameKey,
-  cfg: FrameConfig
+  cfg: FrameConfig,
+  caption: Caption
 ) {
-  const bottom = height - cfg.pad;
-  const dateLabel = getDateLabel();
+  const { dims, footerHeight, footerTop } = geo;
+  const padX = cfg.pad;
+  const contentWidth = dims.width - padX * 2;
+  const reservedRight = frame === 'film' ? 0 : cfg.pad * 1.9;
+  const maxWidth = Math.max(200, contentWidth - reservedRight);
+  const title = caption.title.trim() || 'Maison Nocturne';
+  const subtitle = caption.subtitle.trim();
+  const meta = caption.footerLine.trim();
+  const baseTitle = frame === 'film' ? 54 : 72;
+  const baseSubtitle = frame === 'film' ? 34 : 46;
+  const baseMeta = frame === 'film' ? 14 : 17;
+
+  const titleSize = fitFontSize(ctx, title, maxWidth, 600, baseTitle, 36, SERIF_FONT, 0);
+  const subtitleSize = subtitle
+    ? fitFontSize(ctx, subtitle, maxWidth, 500, baseSubtitle, 26, SERIF_FONT, 0, 'italic')
+    : 0;
+  const metaSize = meta
+    ? fitFontSize(ctx, meta, maxWidth, 500, baseMeta, 11, SANS_FONT, 0.16)
+    : 0;
+
+  const titleLineH = titleSize * 0.9;
+  const subtitleLineH = subtitle ? subtitleSize * 0.9 : 0;
+  const gapSub = subtitle ? 6 : 0;
+  const gapMeta = meta ? 30 : 0;
+  const ruleH = meta ? 18 : 0;
+  const metaLineH = meta ? Math.max(metaSize * 1.5, 20) : 0;
+  const blockH =
+    titleLineH +
+    (subtitle ? gapSub + subtitleLineH : 0) +
+    (meta ? gapMeta + ruleH + metaLineH : 0);
+  const startY = footerTop + Math.max(44, (footerHeight - blockH) / 2);
+  let top = startY;
 
   ctx.save();
+  ctx.textBaseline = 'alphabetic';
 
-  if (frame === 'film') {
-    ctx.textAlign = 'center';
-    ctx.fillStyle = cfg.mutedText;
-    ctx.font = '400 16px "Jost", sans-serif';
-    ctx.fillText(dateLabel, width / 2, bottom - 72);
-    ctx.fillStyle = cfg.text;
-    ctx.font = '500 32px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Maison Nocturne · Birthday Dinner', width / 2, bottom - 30);
-  } else if (frame === 'ivory') {
-    ctx.strokeStyle = 'rgba(15, 14, 12, 0.22)';
-    ctx.lineWidth = 1;
+  ctx.font = `600 ${titleSize}px ${SERIF_FONT}`;
+  ctx.fillStyle = cfg.text;
+  drawTrackedText(ctx, title, padX, top + titleSize * 0.82, 0, 'left');
+  top += titleLineH;
+
+  if (subtitle) {
+    top += gapSub;
+    ctx.font = `italic 500 ${subtitleSize}px ${SERIF_FONT}`;
+    ctx.fillStyle = cfg.subtitleText;
+    drawTrackedText(ctx, subtitle, padX, top + subtitleSize * 0.82, 0, 'left');
+    top += subtitleLineH;
+  }
+
+  if (meta) {
+    top += gapMeta;
+    ctx.strokeStyle = cfg.accent;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(cfg.pad, bottom - 98);
-    ctx.lineTo(width - cfg.pad, bottom - 98);
+    ctx.moveTo(padX, top);
+    ctx.lineTo(padX + Math.min(58, maxWidth * 0.12), top);
     ctx.stroke();
+    top += ruleH;
 
-    ctx.textAlign = 'left';
-    ctx.fillStyle = cfg.text;
-    ctx.font = '600 40px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Maison Nocturne', cfg.pad, bottom - 48);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = cfg.mutedText;
-    ctx.font = '400 16px "Jost", sans-serif';
-    ctx.fillText(dateLabel, width - cfg.pad, bottom - 48);
-  } else {
-    ctx.strokeStyle = cfg.border;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(width / 2 - 32, bottom - 100);
-    ctx.lineTo(width / 2 + 32, bottom - 100);
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = cfg.text;
-    ctx.font = '600 42px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Maison Nocturne', width / 2, bottom - 50);
-
-    ctx.fillStyle = cfg.mutedText;
-    ctx.font = '400 16px "Jost", sans-serif';
-    ctx.fillText(dateLabel, width / 2, bottom - 16);
+    ctx.font = `500 ${metaSize}px ${SANS_FONT}`;
+    ctx.fillStyle = cfg.metaText;
+    drawTrackedText(
+      ctx,
+      meta,
+      padX,
+      top + metaSize * 0.82,
+      Math.max(1.3, metaSize * 0.16),
+      'left'
+    );
   }
 
   ctx.restore();
@@ -261,10 +924,11 @@ function drawComposite(
   canvas: HTMLCanvasElement,
   images: (HTMLImageElement | null)[],
   layout: LayoutKey,
-  frame: FrameKey
+  frame: FrameKey,
+  caption: Caption
 ) {
-  const dims = DIMENSIONS[layout];
-  const cfg = FRAMES[frame];
+  const geo = createGeometry(layout, frame);
+  const { dims, cfg } = geo;
   canvas.width = dims.width;
   canvas.height = dims.height;
 
@@ -277,7 +941,8 @@ function drawComposite(
   ctx.fillRect(0, 0, dims.width, dims.height);
 
   if (cfg.borderWidth > 0) {
-    const inset = 18;
+    const inset = cfg.borderInset;
+    ctx.save();
     ctx.strokeStyle = cfg.border;
     ctx.lineWidth = cfg.borderWidth;
     roundRectPath(
@@ -289,26 +954,28 @@ function drawComposite(
       cfg.radius
     );
     ctx.stroke();
+    ctx.restore();
   }
 
-  const area: Rect = {
-    x: cfg.pad,
-    y: cfg.pad,
-    w: dims.width - cfg.pad * 2,
-    h: dims.height - cfg.pad * 2 - cfg.footer,
-  };
-  const cells = getCells(layout, area);
-
-  cells.forEach((rect, index) => {
+  geo.cells.forEach((rect, index) => {
     const image = images[index] ?? null;
     if (image) {
-      drawCover(ctx, image, rect, 14);
+      drawCover(ctx, image, rect, CELL_RADIUS);
     } else {
       drawEmptyCell(ctx, rect, index, frame, cfg);
     }
+    drawCellBorder(ctx, rect, cfg);
+    if (frame === 'film') {
+      drawFilmFrameNumber(ctx, rect, index, cfg);
+    }
   });
 
-  drawFooter(ctx, dims.width, dims.height, frame, cfg);
+  if (cfg.ornamentStyle === 'botanical') {
+    drawBotanicalOrnaments(ctx, geo);
+  } else {
+    drawLineOrnaments(ctx, geo);
+  }
+  drawFooter(ctx, geo, frame, cfg, caption);
 }
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -361,6 +1028,10 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
   const downloadButton = dialog.querySelector<HTMLButtonElement>('[data-photobooth-download]');
   const slotsList = dialog.querySelector<HTMLOListElement>('[data-photobooth-slots]');
   const previewCanvas = dialog.querySelector<HTMLCanvasElement>('[data-photobooth-canvas]');
+  const titleInput = dialog.querySelector<HTMLInputElement>('[data-photobooth-title]');
+  const subtitleInput = dialog.querySelector<HTMLInputElement>('[data-photobooth-subtitle]');
+  const footerLineInput = dialog.querySelector<HTMLInputElement>('[data-photobooth-footer-line]');
+  const previewNote = dialog.querySelector<HTMLElement>('[data-photobooth-preview-note]');
   const status = dialog.querySelector<HTMLElement>('[data-photobooth-status]');
   const layoutButtons = Array.from(
     dialog.querySelectorAll<HTMLButtonElement>('[data-photobooth-layout]')
@@ -382,6 +1053,10 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
     !downloadButton ||
     !slotsList ||
     !previewCanvas ||
+    !titleInput ||
+    !subtitleInput ||
+    !footerLineInput ||
+    !previewNote ||
     !status
   ) {
     return;
@@ -399,20 +1074,33 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
   const downloadEl: HTMLButtonElement = downloadButton;
   const slotsEl: HTMLOListElement = slotsList;
   const previewEl: HTMLCanvasElement = previewCanvas;
+  const titleEl: HTMLInputElement = titleInput;
+  const subtitleEl: HTMLInputElement = subtitleInput;
+  const footerLineEl: HTMLInputElement = footerLineInput;
+  const previewNoteEl: HTMLElement = previewNote;
   const statusEl: HTMLElement = status;
 
-  let layout: LayoutKey = 1;
+  let layout: LayoutKey = 4;
   let frame: FrameKey = 'noir';
-  let captures: (string | null)[] = [null];
+  let captures: (string | null)[] = Array.from({ length: LAYOUT_SLOTS[layout] }, () => null);
   let stream: MediaStream | null = null;
   let cameraRequest: Promise<boolean> | null = null;
   let cameraDenied = false;
   let capturing = false;
   let sequenceToken = 0;
   let previewToken = 0;
+  const samplesPromise = Promise.all(SAMPLE_PHOTOS.map(loadImage));
 
   function announce(message: string) {
     statusEl.textContent = message;
+  }
+
+  function getCaption(): Caption {
+    return {
+      title: titleEl.value.trim() || 'Maison Nocturne',
+      subtitle: subtitleEl.value.trim(),
+      footerLine: footerLineEl.value.trim(),
+    };
   }
 
   function syncCameraUi() {
@@ -441,10 +1129,14 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
 
   function updateControls() {
     const filled = captures.filter((src) => src !== null).length;
-    const total = layout;
+    const total = LAYOUT_SLOTS[layout];
 
     startEl.disabled = capturing;
     cameraEl.disabled = capturing;
+    titleEl.disabled = capturing;
+    subtitleEl.disabled = capturing;
+    footerLineEl.disabled = capturing;
+    previewNoteEl.hidden = filled === total;
     downloadEl.disabled = capturing || filled < total;
     layoutButtons.forEach((button) => {
       button.disabled = capturing;
@@ -470,13 +1162,17 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
   function refreshPreview() {
     const token = ++previewToken;
 
-    void Promise.all(
-      captures.map((src) => (src ? loadImage(src) : Promise.resolve(null)))
-    ).then((images) => {
+    void Promise.all([
+      Promise.all(captures.map((src) => (src ? loadImage(src) : Promise.resolve(null)))),
+      samplesPromise,
+    ]).then(([capturedImages, sampleImages]) => {
       if (token !== previewToken) {
         return;
       }
-      drawComposite(previewEl, images, layout, frame);
+      const images = capturedImages.map(
+        (image, index) => image ?? sampleImages[index % sampleImages.length] ?? null
+      );
+      drawComposite(previewEl, images, layout, frame, getCaption());
     });
   }
 
@@ -507,7 +1203,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       renderSlots();
       refreshPreview();
       updateControls();
-      announce(`Photo ${index + 1} of ${layout} uploaded.`);
+      announce(`Photo ${index + 1} of ${LAYOUT_SLOTS[layout]} uploaded.`);
     };
 
     reader.onerror = () => {
@@ -518,6 +1214,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
   }
 
   function renderSlots() {
+    const total = LAYOUT_SLOTS[layout];
     slotsEl.replaceChildren();
 
     captures.forEach((src, index) => {
@@ -530,7 +1227,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       if (src) {
         const image = document.createElement('img');
         image.src = src;
-        image.alt = `Photo ${index + 1} of ${layout}`;
+        image.alt = `Photo ${index + 1} of ${total}`;
         thumb.append(image);
       } else {
         const number = document.createElement('span');
@@ -550,7 +1247,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       captureButton.disabled = capturing;
       captureButton.setAttribute(
         'aria-label',
-        `${src ? 'Retake' : 'Capture'} photo ${index + 1} of ${layout}`
+        `${src ? 'Retake' : 'Capture'} photo ${index + 1} of ${total}`
       );
       captureButton.addEventListener('click', () => {
         if (!capturing) {
@@ -567,7 +1264,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       uploadInput.accept = 'image/*';
       uploadInput.className = 'photobooth-file-input';
       uploadInput.disabled = capturing;
-      uploadInput.setAttribute('aria-label', `Upload photo ${index + 1} of ${layout}`);
+      uploadInput.setAttribute('aria-label', `Upload photo ${index + 1} of ${total}`);
       uploadInput.addEventListener('change', () => handleFile(index, uploadInput));
 
       uploadLabel.append(uploadInput);
@@ -721,13 +1418,15 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
     renderSlots();
     updateControls();
 
+    const total = LAYOUT_SLOTS[layout];
+
     try {
       for (const index of indices) {
         if (token !== sequenceToken || !dialog.open) {
           break;
         }
 
-        announce(`Photo ${index + 1} of ${layout}. Countdown started.`);
+        announce(`Photo ${index + 1} of ${total}. Countdown started.`);
         const captured = await countdownAndCapture(index, token);
 
         if (!captured) {
@@ -737,7 +1436,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
         renderSlots();
         refreshPreview();
         updateControls();
-        announce(`Photo ${index + 1} of ${layout} captured.`);
+        announce(`Photo ${index + 1} of ${total} captured.`);
       }
     } finally {
       if (token === sequenceToken) {
@@ -769,13 +1468,13 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
 
     if (next !== layout) {
       sequenceToken += 1;
-      captures = Array.from({ length: next }, (_, index) => captures[index] ?? null);
+      captures = Array.from({ length: LAYOUT_SLOTS[next] }, (_, index) => captures[index] ?? null);
       layout = next;
       syncOptionButtons();
       renderSlots();
       refreshPreview();
       updateControls();
-      announce(`${next} photo${next === 1 ? '' : 's'} layout selected.`);
+      announce(`${LAYOUT_LABELS[next]} layout selected.`);
     }
   }
 
@@ -812,7 +1511,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       }
 
       const exportCanvas = document.createElement('canvas');
-      drawComposite(exportCanvas, images, layout, frame);
+      drawComposite(exportCanvas, images, layout, frame, getCaption());
 
       const blob = await new Promise<Blob | null>((resolve) => {
         exportCanvas.toBlob(resolve, 'image/png');
@@ -826,7 +1525,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `maison-nocturne-photobooth-${layout}-${frame}.png`;
+      link.download = `maison-nocturne-photobooth-${LAYOUT_SLUGS[layout]}-${frame}.png`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -888,6 +1587,10 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
     });
   });
 
+  titleEl.addEventListener('input', refreshPreview);
+  subtitleEl.addEventListener('input', refreshPreview);
+  footerLineEl.addEventListener('input', refreshPreview);
+
   startEl.addEventListener('click', () => {
     const emptyIndices = captures
       .map((src, index) => (src === null ? index : -1))
@@ -905,7 +1608,7 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
 
   resetEl.addEventListener('click', () => {
     cancelCapture();
-    captures = Array.from({ length: layout }, () => null);
+    captures = Array.from({ length: LAYOUT_SLOTS[layout] }, () => null);
     renderSlots();
     refreshPreview();
     updateControls();
@@ -921,6 +1624,13 @@ function setupPhotobooth(dialog: HTMLDialogElement) {
   });
 
   window.addEventListener('pagehide', stopCamera);
+
+  if (!footerLineEl.value.trim()) {
+    footerLineEl.value = getDefaultFooterLine();
+  }
+  if (!subtitleEl.value.trim()) {
+    subtitleEl.value = '& Celebration';
+  }
 
   syncOptionButtons();
   renderSlots();

@@ -563,6 +563,67 @@
   border: 0;
 }
 
+.photobooth-fields {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+.photobooth-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.photobooth-field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.photobooth-field-hint {
+  color: rgba(185, 174, 156, 0.7);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+.photobooth-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.5rem;
+  background-color: rgba(240, 233, 220, 0.03);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  transition:
+    border-color 300ms var(--ease-calm),
+    background-color 300ms var(--ease-calm);
+}
+
+.photobooth-input::placeholder {
+  color: rgba(185, 174, 156, 0.58);
+}
+
+.photobooth-input:hover {
+  border-color: rgba(201, 164, 92, 0.65);
+}
+
+.photobooth-input:focus {
+  border-color: var(--color-brass);
+  background-color: rgba(201, 164, 92, 0.06);
+}
+
 .photobooth-options {
   display: flex;
   flex-wrap: wrap;
@@ -619,9 +680,21 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 26rem;
+  max-height: min(36rem, 68vh);
   border-radius: 0.25rem;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.photobooth-preview-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.photobooth-preview-note[hidden] {
+  display: none;
 }
 
 @media (min-width: 640px) {
